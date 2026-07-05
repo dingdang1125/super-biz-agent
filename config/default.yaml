@@ -1,0 +1,48 @@
+server:
+  port: 9901
+
+# LLM 配置 (通义千问，兼容 OpenAI 接口)
+llm:
+  api_key: "${DASHSCOPE_API_KEY}"   # 从环境变量读取
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  model: "qwen-plus"                 # 对话模型
+  temperature: 0.7
+  max_tokens: 2000
+  top_p: 0.9
+
+# Embedding 配置
+embedding:
+  api_key: "${DASHSCOPE_API_KEY}"
+  model: "text-embedding-v4"
+
+# Milvus 向量数据库
+milvus:
+  host: "localhost"
+  port: 19530
+  database: "default"
+  collection_name: "aiops_knowledge"
+
+# 文档分片
+document_chunk:
+  max_size: 800
+  overlap: 100
+
+# RAG
+rag:
+  top_k: 3
+
+# Prometheus
+prometheus:
+  base_url: "http://localhost:9090"
+  timeout: 10
+  mock_enabled: true
+
+# CLS 日志
+cls:
+  mock_enabled: true
+  secret_id: "${CLS_SECRET_ID}"
+  secret_key: "${CLS_SECRET_KEY}"
+
+# 文件上传
+file:
+  upload_path: "./uploads"
